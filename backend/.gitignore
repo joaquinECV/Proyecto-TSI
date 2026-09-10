@@ -1,5 +1,5 @@
 #Archivos de conexion a la Base de Datos
-src/main/resources/application.properties
+src/main/java/resource/application.properties
 
 HELP.md
 target/
