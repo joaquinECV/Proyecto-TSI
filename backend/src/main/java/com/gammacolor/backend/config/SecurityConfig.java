@@ -29,6 +29,8 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/error").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/usuarios").permitAll()
                         .requestMatchers("/api/ventas/**").hasAnyRole("VENDEDOR", "JEFE_BODEGA")
                         .requestMatchers("/api/bodega/**").hasAnyRole("OPERARIO_BODEGA", "JEFE_BODEGA")
                         .requestMatchers(HttpMethod.POST, "/api/productos/**").hasRole("JEFE_BODEGA")

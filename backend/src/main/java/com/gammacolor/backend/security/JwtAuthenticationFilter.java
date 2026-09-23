@@ -1,5 +1,7 @@
 package com.gammacolor.backend.security;
 
+import com.gammacolor.backend.security.JwtService;
+import com.gammacolor.backend.security.UserDetailsServiceImpl;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -45,7 +47,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 UserDetails userDetails = this.userDetailsService.loadUserByUsername(userRut);
 
-                if (jwtService.validateToken(jwt, userDetails)) {
+                if (jwtService.isTokenValid(jwt, userDetails)) {
                     // Crear el objeto de autenticación
                     UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
                             userDetails,
@@ -59,7 +61,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 }
             }
         } catch (Exception e) {
-            // 401 Unauthorized automáticamente
         }
         filterChain.doFilter(request, response);
     }

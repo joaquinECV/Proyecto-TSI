@@ -1,5 +1,6 @@
 package com.gammacolor.backend.security;
 
+import com.gammacolor.backend.entities.Usuario;
 import lombok.AllArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -22,7 +23,7 @@ public class CustomUserDetails implements UserDetails {
 
     @Override
     public String getPassword() {
-        return usuario.getPasword();
+        return usuario.getPassword();
     }
 
     @Override
