@@ -20,7 +20,7 @@ public class Usuario {
     private String nombreCompleto;
 
     @Column(length = 255, nullable = false)
-    private String contraseña;
+    private String password;
 
     @Column(length = 100, nullable = false)
     private String rol;
