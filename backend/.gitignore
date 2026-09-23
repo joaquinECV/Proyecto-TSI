@@ -1,6 +1,11 @@
 #Archivos de conexion a la Base de Datos
 **/application.properties
 
+# macOS
+.DS_Store
+**/.DS_Store
+._*
+
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
