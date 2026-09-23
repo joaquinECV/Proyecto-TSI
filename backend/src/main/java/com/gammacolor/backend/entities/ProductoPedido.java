@@ -28,5 +28,5 @@ public class ProductoPedido {
     private Short cantidad;
 
     @Column(name = "estado_pedido", length = 1, nullable = false)
-    private String estadoPedido;
+    private Character estadoPedido;
 }
