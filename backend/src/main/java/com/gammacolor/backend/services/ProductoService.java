@@ -44,8 +44,7 @@ public class ProductoService {
 
     private ProductoResponse mapearProductosResponse(Producto producto){
         return new ProductoResponse(
-                producto.getId(),
-                producto.getSku(),
+                producto.getCodProducto(),
                 producto.getDescripcion(),
                 producto.getPrecio(),
                 producto.getStockActual(),
