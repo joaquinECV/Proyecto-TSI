@@ -3,10 +3,11 @@ package com.gammacolor.backend.dto.response;
 import java.math.BigDecimal;
 
 public record ProductoResponse(
-        String codProducto,
+        Long id,
+        String sku,
         String descripcion,
         BigDecimal precio,
-        Short stockActual,
-        Short stockMinimo
+        Integer stockActual,
+        Integer stockMinimo
 ) {
 }

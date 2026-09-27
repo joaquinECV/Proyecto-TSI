@@ -10,18 +10,15 @@ import java.math.BigDecimal;
 public class Producto {
 
     @Id
-    @Column(name = "cod_producto", length = 30)
-    private String codProducto;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    @Column(length = 150, nullable = false)
+    @Column(unique = true, nullable = false, length = 50)
+    private String sku;
+
     private String descripcion;
-
-    @Column(precision = 10, scale = 2, nullable = false)
     private BigDecimal precio;
+    private Integer stockActual;
+    private Integer stockMinimo;
 
-    @Column(name = "stock_actual", nullable = false)
-    private Short stockActual;
-
-    @Column(name = "stock_minimo", nullable = false)
-    private Short stockMinimo;
 }
