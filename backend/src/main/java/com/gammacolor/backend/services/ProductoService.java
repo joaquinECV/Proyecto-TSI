@@ -35,6 +35,11 @@ public class ProductoService {
                 .collect(Collectors.toList());
     }
 
+    @Transactional
+    public Producto guardarProducto(Producto producto){
+        return productoRepository.save(producto);
+    }
+
 
 
     private ProductoResponse mapearProductosResponse(Producto producto){
