@@ -1,6 +1,7 @@
 package com.gammacolor.backend.controllers;
 
 
+import com.gammacolor.backend.entities.Categoria;
 import com.gammacolor.backend.services.CatalogoService;
 import com.gammacolor.backend.entities.TipoMovimiento;
 import com.gammacolor.backend.entities.TipoPintura;
@@ -26,5 +27,9 @@ public class CatalogoController {
     @GetMapping("/tipos-pintura")
     public ResponseEntity<List<TipoPintura>> listarTiposPintura(){
         return ResponseEntity.ok(catalogoService.obtenerTiposPintura());
+    }
+    @GetMapping("/categorias-producto")
+    public ResponseEntity<List<Categoria>> listarCategorias(){
+        return ResponseEntity.ok(catalogoService.obtenerCategoria());
     }
 }

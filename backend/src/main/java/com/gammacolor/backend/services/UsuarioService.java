@@ -2,6 +2,7 @@ package com.gammacolor.backend.services;
 
 
 import com.gammacolor.backend.dto.request.CrearUsuarioRequest;
+import com.gammacolor.backend.dto.request.EditarUsuarioRequest;
 import com.gammacolor.backend.dto.request.LoginRequest;
 import com.gammacolor.backend.dto.response.UsuarioResponse;
 import com.gammacolor.backend.entities.Usuario;
@@ -39,7 +40,9 @@ public class UsuarioService {
                 usuarioGuardado.getIdUsuario(),
                 usuarioGuardado.getRut(),
                 usuarioGuardado.getNombreCompleto(),
-                usuarioGuardado.getRol()
+                usuarioGuardado.getRol(),
+                usuarioGuardado.getActivo()
+
         );
     }
 
@@ -53,7 +56,52 @@ public class UsuarioService {
                         u.getIdUsuario(),
                         u.getRut(),
                         u.getNombreCompleto(),
-                        u.getRol()
+                        u.getRol(),
+                        u.getActivo()
                 )).collect(Collectors.toList());
+    }
+
+    @Transactional
+    public UsuarioResponse actualizarUsuario(Integer idUsuario, EditarUsuarioRequest request) {
+        Usuario usuario = usuarioRepository.findById(idUsuario)
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
+        usuario.setNombreCompleto(request.nombreCompleto());
+        usuario.setRol(request.rol());
+
+        if (request.activo() != null) {
+            usuario.setActivo(request.activo());
+        }
+        if (request.password() != null && !request.password().trim().isEmpty()) {
+            usuario.setPassword(passwordEncoder.encode(request.password()));
+        }
+
+        Usuario usuarioActualizado = usuarioRepository.save(usuario);
+
+        return new UsuarioResponse(
+                usuarioActualizado.getIdUsuario(),
+                usuarioActualizado.getRut(),
+                usuarioActualizado.getNombreCompleto(),
+                usuarioActualizado.getRol(),
+                usuarioActualizado.getActivo()
+        );
+    }
+
+    @Transactional
+    public void deshabilitarUsuario(Integer idUsuario) {
+        Usuario usuario = usuarioRepository.findById(idUsuario)
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
+        usuario.setActivo(!usuario.getActivo());
+
+        usuarioRepository.save(usuario);
+    }
+    @Transactional
+    public void eliminarUsuario(Integer idUsuario) {
+        Usuario usuario = usuarioRepository.findById(idUsuario)
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
+
+        usuarioRepository.delete(usuario);
     }
 }

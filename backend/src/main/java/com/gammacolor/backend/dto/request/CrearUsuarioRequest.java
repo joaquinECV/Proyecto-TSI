@@ -1,10 +1,12 @@
 package com.gammacolor.backend.dto.request;
 
+import com.gammacolor.backend.validations.ValidarRut;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public record CrearUsuarioRequest(
         @NotBlank(message = "El RUT es obligatorio")
+        @ValidarRut
         String rut,
 
         @NotBlank(message = "El nombre completo es obligatorio")

@@ -39,7 +39,8 @@ public class AuthService {
                 userDetails.getIdUsuario(),
                 usuario.getRut(),
                 usuario.getNombreCompleto(),
-                usuario.getRol()
+                usuario.getRol(),
+                usuario.getActivo()
         );
         return new AuthResponse(token, usuarioResponse);
     }

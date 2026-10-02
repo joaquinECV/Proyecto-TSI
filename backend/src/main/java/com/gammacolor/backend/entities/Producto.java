@@ -16,6 +16,10 @@ public class Producto {
     @Column(length = 150, nullable = false)
     private String descripcion;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_categoria")
+    private Categoria categoria;
+
     @Column(precision = 10, scale = 2, nullable = false)
     private BigDecimal precio;
 

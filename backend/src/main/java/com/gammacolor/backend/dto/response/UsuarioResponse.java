@@ -4,6 +4,7 @@ public record UsuarioResponse(
         Integer idUsuario,
         String rut,
         String nombreCompleto,
-        String rol
+        String rol,
+        Boolean activo
 ) {
 }
