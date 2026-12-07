@@ -42,6 +42,7 @@ export default function Productos() {
 
   const [busqueda, setBusqueda] = useState<string>('');
   const [categoriaFiltro, setCategoriaFiltro] = useState<string>('');
+  const [soloStockCritico, setSoloStockCritico] = useState<boolean>(false);
   const { sidebarOpen } = useOutletContext<{ sidebarOpen: boolean }>();
 
   const [formData, setFormData] = useState({
@@ -267,6 +268,11 @@ export default function Productos() {
     }
   };
 
+  const cantidadStockCritico = useMemo(
+    () => productos.filter((p) => p.stockActual <= p.stockMinimo).length,
+    [productos]
+  );
+
   const productosFiltrados = productos.filter((producto) => {
     const textoBusqueda = busqueda.toLowerCase();
     const coincideBusqueda =
@@ -275,7 +281,10 @@ export default function Productos() {
     const coincideCategoria = categoriaFiltro
       ? producto.idCategoria?.toString() === categoriaFiltro
       : true;
-    return coincideBusqueda && coincideCategoria;
+    const coincideStock = soloStockCritico
+      ? producto.stockActual <= producto.stockMinimo
+      : true;
+    return coincideBusqueda && coincideCategoria && coincideStock;
   });
 
   const productosOrdenados = [...productosFiltrados].sort((a, b) => {
@@ -365,6 +374,17 @@ export default function Productos() {
                 ))}
               </select>
             </div>
+            <button
+              type="button"
+              onClick={() => setSoloStockCritico((prev) => !prev)}
+              className={`rounded-full px-4 py-2 text-sm font-medium border transition-colors cursor-pointer sm:shrink-0 ${
+                soloStockCritico
+                  ? 'border-[var(--color-brand-secondary)] bg-[var(--color-brand-secondary)] text-white'
+                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              Stock Crítico ({cantidadStockCritico})
+            </button>
             {puedeGestionarProductos && (
               <button
                 onClick={abrirVentanaCrear}

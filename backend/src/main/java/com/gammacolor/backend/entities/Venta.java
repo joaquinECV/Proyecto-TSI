@@ -8,7 +8,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "venta")
+@Table(name = "venta", indexes = {
+        @Index(name = "idx_venta_hash_qr", columnList = "hash_qr"),
+        @Index(name = "idx_venta_estado", columnList = "estado_venta"),
+        @Index(name = "idx_venta_fecha", columnList = "fecha_hora")
+})
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Venta {
 
