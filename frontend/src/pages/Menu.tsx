@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router';
-import axios from 'axios';
 import api from '../config';
+import { useAuth } from '../context/AuthContext';
+import { extraerMensajeError } from '../lib/errors';
 import { AnimatedBadge } from '../components/motion/animated-badge';
 import { DashboardResumen } from '../types/ventas';
-import { UsuarioSesion } from '../types/auth';
 import {
   AlertTriangle,
   ArrowUpDown,
@@ -14,30 +14,12 @@ import {
   Palette,
 } from 'lucide-react';
 
-const extraerMensajeError = (err: unknown, fallback: string): string => {
-  if (axios.isAxiosError(err)) {
-    const data = err.response?.data;
-    if (typeof data === 'string' && data.trim()) return data;
-    if (data && typeof data === 'object') {
-      if (typeof data.mensaje === 'string' && data.mensaje.trim()) return data.mensaje;
-      if (typeof data.message === 'string' && data.message.trim()) return data.message;
-    }
-  }
-  return fallback;
-};
-
 export default function Menu() {
+  const { usuario: usuarioSesion } = useAuth();
+  const usuario = usuarioSesion ?? {};
   const [resumen, setResumen] = useState<DashboardResumen | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-
-  const usuarioRaw = localStorage.getItem('usuario');
-  let usuario: Partial<UsuarioSesion> = {};
-  try {
-    usuario = usuarioRaw ? JSON.parse(usuarioRaw) : {};
-  } catch {
-    usuario = {};
-  }
 
   useEffect(() => {
     cargarResumen();

@@ -74,11 +74,17 @@ public class GlobalExceptionHandler {
                 .body(Map.of("mensaje", "No se puede completar la operación porque el registro tiene datos asociados o ya existe."));
     }
 
+    @ExceptionHandler(NegocioException.class)
+    public ResponseEntity<?> handleNegocio(NegocioException ex) {
+        return ResponseEntity.status(ex.getStatus())
+                .body(Map.of("mensaje", ex.getMessage() != null ? ex.getMessage() : "Error de validación de negocio"));
+    }
+
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<?> handleRuntime(RuntimeException ex) {
         log.error("Error de ejecución no controlado", ex);
-        return ResponseEntity.badRequest()
-                .body(Map.of("mensaje", ex.getMessage() != null ? ex.getMessage() : "Error inesperado"));
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(Map.of("mensaje", "Ocurrió un error inesperado al procesar la solicitud."));
     }
 
     @ExceptionHandler(Exception.class)

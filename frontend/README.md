@@ -1,16 +1,23 @@
-#FRONTEND
+# GammaColor Frontend
 
-se usa react + vite + tailwind
+Interfaz web desarrollada con **React 19**, **TypeScript**, **Vite** y **Tailwind CSS**.
 
-#para levantarlo
+## Scripts disponibles
 
-1- cd frontend
-2- npm install
-3-npm run dev
-4- abrrir el link
+```bash
+npm install      # Instala las dependencias del proyecto
+npm run dev      # Inicia el servidor de desarrollo en http://localhost:5173
+npm run lint     # Ejecuta ESLint sobre el código fuente
+npm run build    # Genera el bundle de producción en dist/
+npm run preview  # Previsualiza el build de producción localmente
+```
 
-#para conectarlo al backen
+## Variables de entorno
 
-en la carpeta frontend ve a 'src/config.js' y cambiar el 'usar_back' a true.
+Copia `.env.example` a `.env` si necesitas apuntar a una URL distinta del backend:
 
-el backend deberia esta corriendo en 'http://localhost:8080', si no es asi, hay que cambiarlo
+```bash
+cp .env.example .env
+```
+
+Por defecto, en desarrollo Vite redirige las peticiones `/api` hacia `http://localhost:8080` mediante proxy.

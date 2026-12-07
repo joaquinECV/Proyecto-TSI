@@ -4,11 +4,13 @@ import com.gammacolor.backend.dto.request.LoginRequest;
 import com.gammacolor.backend.dto.response.AuthResponse;
 import com.gammacolor.backend.dto.response.UsuarioResponse;
 import com.gammacolor.backend.entities.Usuario;
+import com.gammacolor.backend.exception.NegocioException;
 import com.gammacolor.backend.repositories.UsuarioRepository;
 import com.gammacolor.backend.security.CustomUserDetails;
 import com.gammacolor.backend.security.JwtService;
 import com.gammacolor.backend.validations.RutValidador;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -36,7 +38,7 @@ public class AuthService {
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
         String token = jwtService.generateToken(userDetails);
         Usuario usuario = usuarioRepository.findByRut(rutNormalizado)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+                .orElseThrow(() -> new NegocioException("Usuario no encontrado", HttpStatus.NOT_FOUND));
 
         UsuarioResponse usuarioResponse = new UsuarioResponse(
                 userDetails.getIdUsuario(),

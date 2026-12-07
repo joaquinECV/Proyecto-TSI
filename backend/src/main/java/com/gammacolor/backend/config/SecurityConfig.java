@@ -29,6 +29,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/api/usuarios/**").hasRole("GERENTE")
                         .requestMatchers("/api/catalogos/**", "/api/dashboard/**").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/productos/**").authenticated()

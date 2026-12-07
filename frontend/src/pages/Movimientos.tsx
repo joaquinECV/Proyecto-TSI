@@ -1,21 +1,9 @@
 import { useState, useEffect, useMemo } from 'react';
-import axios from 'axios';
 import api from '../config';
+import { extraerMensajeError } from '../lib/errors';
 import MagnifierIcon from '../components/ui/magnifier-icon';
 import { AnimatedBadge } from '../components/motion/animated-badge';
 import { MovimientoResponse, TipoMovimiento } from '../types/ventas';
-
-const extraerMensajeError = (err: unknown, fallback: string): string => {
-  if (axios.isAxiosError(err)) {
-    const data = err.response?.data;
-    if (typeof data === 'string' && data.trim()) return data;
-    if (data && typeof data === 'object') {
-      if (typeof data.mensaje === 'string' && data.mensaje.trim()) return data.mensaje;
-      if (typeof data.message === 'string' && data.message.trim()) return data.message;
-    }
-  }
-  return fallback;
-};
 
 const normalizarTexto = (texto: string) =>
   texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

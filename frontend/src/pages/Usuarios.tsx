@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
 import api from '../config';
+import { extraerMensajeError } from '../lib/errors';
 import PenIcon from '../components/ui/pen-icon';
 import TrashIcon from '../components/ui/trash-icon';
 import { AnimatedBadge } from '../components/motion/animated-badge';
@@ -14,18 +14,6 @@ export interface Usuario {
   rol: string;
   activo: boolean;
 }
-
-const extraerMensajeError = (err: unknown, fallback: string): string => {
-  if (axios.isAxiosError(err)) {
-    const data = err.response?.data;
-    if (typeof data === 'string' && data.trim()) return data;
-    if (data && typeof data === 'object') {
-      if (typeof data.mensaje === 'string' && data.mensaje.trim()) return data.mensaje;
-      if (typeof data.message === 'string' && data.message.trim()) return data.message;
-    }
-  }
-  return fallback;
-};
 
 export default function Usuarios() {
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
