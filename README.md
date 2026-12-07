@@ -124,14 +124,6 @@ Al iniciar por primera vez con la base de datos vacía, `DataSeeder` carga autom
 
 ---
 
-## Capturas de Pantalla
-
-> Espacio reservado para capturas de la aplicación en `docs/screenshots/`:
-> - `docs/screenshots/login.png` — Inicio de sesión y validación de RUT
-> - `docs/screenshots/pos-venta.png` — Punto de venta mixto y pedidos Pantone
-> - `docs/screenshots/despacho-qr.png` — Despacho logístico con escáner QR
-> - `docs/screenshots/tintometria.png` — Cola de preparación de pedidos especiales
-
 ---
 
 ## Licencia
