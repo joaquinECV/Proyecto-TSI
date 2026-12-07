@@ -40,7 +40,7 @@ public class BodegaController {
         return ResponseEntity.ok(bodegaService.procesarDespacho(request));
     }
 
-    @PostMapping({"/merma", "/ajuste-stock"})
+    @PostMapping("/ajuste-stock")
     public ResponseEntity<MermaResponse> registrarMerma(@Valid @RequestBody MermaRequest request) {
         return ResponseEntity.ok(bodegaService.registrarMerma(request));
     }

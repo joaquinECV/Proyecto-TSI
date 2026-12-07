@@ -1,19 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import axios from 'axios';
 import api from '../config';
-
-const extraerMensajeError = (err: unknown, fallback: string): string => {
-  if (axios.isAxiosError(err)) {
-    const data = err.response?.data;
-    if (typeof data === 'string' && data.trim()) return data;
-    if (data && typeof data === 'object') {
-      if (typeof data.mensaje === 'string' && data.mensaje.trim()) return data.mensaje;
-      if (typeof data.message === 'string' && data.message.trim()) return data.message;
-    }
-  }
-  return fallback;
-};
+import { useAuth } from '../context/AuthContext';
+import { extraerMensajeError } from '../lib/errors';
 
 function Login() {
   const [rut, setRut] = useState<string>('');
@@ -21,6 +10,7 @@ function Login() {
   const [error, setError] = useState<string>('');
   const [cargando, setCargando] = useState<boolean>(false);
   const navigate = useNavigate();
+  const { iniciarSesion } = useAuth();
 
   const validarRut = (rutAValidar: string) => {
     const valorLimpio = rutAValidar.replace(/[^0-9kK]+/g, '').toUpperCase();
@@ -75,8 +65,7 @@ function Login() {
         rut: rutFormateado,
         password,
       });
-      localStorage.setItem('token', respuesta.data.token);
-      localStorage.setItem('usuario', JSON.stringify(respuesta.data.usuario));
+      iniciarSesion(respuesta.data.token, respuesta.data.usuario);
       navigate('/menu');
     } catch (err) {
       setError(extraerMensajeError(err, 'RUT o contraseña incorrectos'));

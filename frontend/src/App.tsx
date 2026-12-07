@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import { AuthProvider } from "./context/AuthContext";
 import Layout from "./components/Layout";
 import ProtectedRoute from "./components/ProteccionRutas";
 import Login from "./pages/Login";
@@ -14,8 +15,9 @@ import Movimientos from "./pages/Movimientos";
 
 export function App() {
   return (
-    <BrowserRouter>
-      <Routes>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
         <Route path="/login" element={<Login />} />
 
         <Route element={<ProtectedRoute />}>
@@ -46,8 +48,9 @@ export function App() {
         </Route>
 
         <Route path="*" element={<Navigate to="/menu" replace />} />
-      </Routes>
-    </BrowserRouter>
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 

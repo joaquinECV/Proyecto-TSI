@@ -1,12 +1,12 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import axios from 'axios';
 import jsQR from 'jsqr';
 import { ArrowLeft, QrCode, X } from 'lucide-react';
 import api from '../config';
+import { useAuth } from '../context/AuthContext';
+import { extraerMensajeError } from '../lib/errors';
 import MagnifierIcon from '../components/ui/magnifier-icon';
 import { AnimatedBadge } from '../components/motion/animated-badge';
 import { DespachoResponse, OrdenQrResponse } from '../types/ventas';
-import { UsuarioSesion } from '../types/auth';
 
 interface BarcodeDetectorResult {
   rawValue: string;
@@ -24,19 +24,9 @@ declare global {
 
 const MOBILE_QUERY = '(max-width: 767px)';
 
-const extraerMensajeError = (err: unknown, fallback: string): string => {
-  if (axios.isAxiosError(err)) {
-    const data = err.response?.data;
-    if (typeof data === 'string' && data.trim()) return data;
-    if (data && typeof data === 'object') {
-      if (typeof data.mensaje === 'string' && data.mensaje.trim()) return data.mensaje;
-      if (typeof data.message === 'string' && data.message.trim()) return data.message;
-    }
-  }
-  return fallback;
-};
-
 export function Despacho() {
+  const { usuario: usuarioSesion } = useAuth();
+  const usuario = usuarioSesion ?? {};
   const [pendientes, setPendientes] = useState<OrdenQrResponse[]>([]);
   const [ordenActiva, setOrdenActiva] = useState<OrdenQrResponse | null>(null);
   const [cantidadesEntrega, setCantidadesEntrega] = useState<Record<string, number>>({});
@@ -58,14 +48,6 @@ export function Despacho() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number | null>(null);
-
-  const usuarioRaw = localStorage.getItem('usuario');
-  let usuario: Partial<UsuarioSesion> = {};
-  try {
-    usuario = usuarioRaw ? JSON.parse(usuarioRaw) : {};
-  } catch {
-    usuario = {};
-  }
 
   useEffect(() => {
     const media = window.matchMedia(MOBILE_QUERY);

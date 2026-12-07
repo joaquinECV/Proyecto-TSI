@@ -1,0 +1,40 @@
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Configuración sensible de Spring Boot
+**/application.properties
+**/application-*.properties
+!**/application.properties.example
+
+# Llaves privadas y certificados
+*.pem
+*.key
+*.p12
+*.jks
+
+# Logs y temporales
+logs/
+*.log
+repomix-output.xml
+
+# macOS
+.DS_Store
+**/.DS_Store
+._*
+
+# IDEs
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+!.vscode/extensions.json
+
+# Compilación y dependencias
+target/
+node_modules/
+dist/
+dist-ssr/
+.vite/

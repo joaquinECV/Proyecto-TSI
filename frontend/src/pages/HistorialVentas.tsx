@@ -1,24 +1,13 @@
 import { useState, useEffect, useMemo } from 'react';
-import axios from 'axios';
 import api from '../config';
+import { useAuth } from '../context/AuthContext';
+import { extraerMensajeError } from '../lib/errors';
 import MagnifierIcon from '../components/ui/magnifier-icon';
 import { AnimatedBadge } from '../components/motion/animated-badge';
 import { QrResponse, VentaResponse } from '../types/ventas';
-import { UsuarioSesion } from '../types/auth';
-
-const extraerMensajeError = (err: unknown, fallback: string): string => {
-  if (axios.isAxiosError(err)) {
-    const data = err.response?.data;
-    if (typeof data === 'string' && data.trim()) return data;
-    if (data && typeof data === 'object') {
-      if (typeof data.mensaje === 'string' && data.mensaje.trim()) return data.mensaje;
-      if (typeof data.message === 'string' && data.message.trim()) return data.message;
-    }
-  }
-  return fallback;
-};
 
 export default function HistorialVentas() {
+  const { usuario } = useAuth();
   const [ventas, setVentas] = useState<VentaResponse[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -29,15 +18,8 @@ export default function HistorialVentas() {
   const [qrModal, setQrModal] = useState<QrResponse | null>(null);
   const [cancelandoVenta, setCancelandoVenta] = useState<boolean>(false);
 
-  const usuarioRaw = localStorage.getItem('usuario');
-  let usuario: Partial<UsuarioSesion> = {};
-  try {
-    usuario = usuarioRaw ? JSON.parse(usuarioRaw) : {};
-  } catch {
-    usuario = {};
-  }
   const puedeCancelarVenta =
-    usuario.rol === 'ROLE_GERENTE' || usuario.rol === 'ROLE_VENDEDOR';
+    usuario?.rol === 'ROLE_GERENTE' || usuario?.rol === 'ROLE_VENDEDOR';
 
   useEffect(() => {
     cargarVentas();

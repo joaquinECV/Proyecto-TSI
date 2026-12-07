@@ -51,15 +51,15 @@ public class DataSeeder implements CommandLineRunner {
 
         log.info("DataSeeder: Iniciando carga de datos iniciales para Gamma Color...");
 
-        // 1. Usuarios (RUTs válidos con dígito verificador chileno)
+        // 1. Usuarios ficticios de demostración (RUTs sintéticos matemáticamente válidos)
         UsuarioResponse gerente = crearUsuarioValidado(
-                new CrearUsuarioRequest("18456231-6", "Gerente", "Admin123!", "ROLE_GERENTE"));
+                new CrearUsuarioRequest("11111111-1", "Camila Rojas (Gerente)", "DemoAdmin2026!", "ROLE_GERENTE"));
         UsuarioResponse vendedor = crearUsuarioValidado(
-                new CrearUsuarioRequest("19328417-5", "Vendedor", "Vendedor123!", "ROLE_VENDEDOR"));
+                new CrearUsuarioRequest("22222222-2", "Mateo Silva (Vendedor)", "DemoVendedor2026!", "ROLE_VENDEDOR"));
         UsuarioResponse jefeBodega = crearUsuarioValidado(
-                new CrearUsuarioRequest("17649820-K", "Jefe de Bodega", "Bodega123!", "ROLE_JEFE_BODEGA"));
+                new CrearUsuarioRequest("33333333-3", "Sofía Vargas (Jefe de Bodega)", "DemoBodega2026!", "ROLE_JEFE_BODEGA"));
         UsuarioResponse operarioBodega = crearUsuarioValidado(
-                new CrearUsuarioRequest("20184935-7", "Operario de Bodega", "Tinto123!", "ROLE_OPERARIO_BODEGA"));
+                new CrearUsuarioRequest("44444444-4", "Lucas Morales (Operario de Bodega)", "DemoOperario2026!", "ROLE_OPERARIO_BODEGA"));
 
         // 2. Categorías
         Categoria catAlAgua = categoriaRepository.save(Categoria.builder().nombre("Pinturas Al Agua").build());

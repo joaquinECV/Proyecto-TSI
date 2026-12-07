@@ -24,21 +24,11 @@ public class PedidoEspecialController {
         return ResponseEntity.ok(pedidoEspecialService.listarPedidos(estado));
     }
 
-    @GetMapping("/pendiente")
-    public ResponseEntity<List<PedidoEspecialResponse>> listarPedidosPendientes() {
-        return ResponseEntity.ok(pedidoEspecialService.obtenerPedidosPendientes());
-    }
-
     @PatchMapping("/{idPedido}/estado")
     public ResponseEntity<PedidoEspecialResponse> actualizarEstadoPedido(
             @PathVariable Integer idPedido,
             @Valid @RequestBody ActualizarEstadoPedidoRequest request
     ) {
         return ResponseEntity.ok(pedidoEspecialService.actualizarEstado(idPedido, request.estado()));
-    }
-
-    @PatchMapping("/{idPedido}/listo")
-    public ResponseEntity<PedidoEspecialResponse> pedidoListo(@PathVariable Integer idPedido) {
-        return ResponseEntity.ok(pedidoEspecialService.pedidoListo(idPedido));
     }
 }

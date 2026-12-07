@@ -1,24 +1,13 @@
 import { useState, useEffect, useMemo } from 'react';
-import axios from 'axios';
 import api from '../config';
+import { useAuth } from '../context/AuthContext';
+import { extraerMensajeError } from '../lib/errors';
 import MagnifierIcon from '../components/ui/magnifier-icon';
 import { AnimatedBadge } from '../components/motion/animated-badge';
 import { PedidoEspecialResponse } from '../types/ventas';
-import { UsuarioSesion } from '../types/auth';
-
-const extraerMensajeError = (err: unknown, fallback: string): string => {
-  if (axios.isAxiosError(err)) {
-    const data = err.response?.data;
-    if (typeof data === 'string' && data.trim()) return data;
-    if (data && typeof data === 'object') {
-      if (typeof data.mensaje === 'string' && data.mensaje.trim()) return data.mensaje;
-      if (typeof data.message === 'string' && data.message.trim()) return data.message;
-    }
-  }
-  return fallback;
-};
 
 export default function Pedidos() {
+  const { usuario } = useAuth();
   const [pedidos, setPedidos] = useState<PedidoEspecialResponse[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -26,17 +15,10 @@ export default function Pedidos() {
   const [filtroEstado, setFiltroEstado] = useState<string>('');
   const [actualizandoId, setActualizandoId] = useState<number | null>(null);
 
-  const usuarioRaw = localStorage.getItem('usuario');
-  let usuario: Partial<UsuarioSesion> = {};
-  try {
-    usuario = usuarioRaw ? JSON.parse(usuarioRaw) : {};
-  } catch {
-    usuario = {};
-  }
   const puedeGestionarEstados =
-    usuario.rol === 'ROLE_GERENTE' ||
-    usuario.rol === 'ROLE_JEFE_BODEGA' ||
-    usuario.rol === 'ROLE_OPERARIO_BODEGA';
+    usuario?.rol === 'ROLE_GERENTE' ||
+    usuario?.rol === 'ROLE_JEFE_BODEGA' ||
+    usuario?.rol === 'ROLE_OPERARIO_BODEGA';
 
   useEffect(() => {
     cargarPedidos();

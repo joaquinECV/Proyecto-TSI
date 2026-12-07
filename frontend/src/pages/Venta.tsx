@@ -1,11 +1,11 @@
 import { useState, useEffect, useMemo } from 'react';
-import axios from 'axios';
 import api from '../config';
+import { useAuth } from '../context/AuthContext';
+import { extraerMensajeError } from '../lib/errors';
 import MagnifierIcon from '../components/ui/magnifier-icon';
 import TrashIcon from '../components/ui/trash-icon';
 import { ShoppingCart, Printer } from 'lucide-react';
 import { motion } from 'motion/react';
-import { UsuarioSesion } from '../types/auth';
 import { AnimatedBadge } from '../components/motion/animated-badge';
 import {
   Categoria,
@@ -19,19 +19,8 @@ import {
   VentaResponse,
 } from '../types/ventas';
 
-const extraerMensajeError = (err: unknown, fallback: string): string => {
-  if (axios.isAxiosError(err)) {
-    const data = err.response?.data;
-    if (typeof data === 'string' && data.trim()) return data;
-    if (data && typeof data === 'object') {
-      if (typeof data.mensaje === 'string' && data.mensaje.trim()) return data.mensaje;
-      if (typeof data.message === 'string' && data.message.trim()) return data.message;
-    }
-  }
-  return fallback;
-};
-
 export default function Venta() {
+  const { usuario } = useAuth();
   const [tabActiva, setTabActiva] = useState<'fisicos' | 'especiales'>('fisicos');
   const [carritoAbierto, setCarritoAbierto] = useState<boolean>(false);
 
@@ -254,15 +243,7 @@ export default function Venta() {
   const confirmarVenta = async () => {
     if (itemsFisicos.length === 0 && itemsEspeciales.length === 0) return;
 
-    const usuarioRaw = localStorage.getItem('usuario');
-    let usuario: Partial<UsuarioSesion> = {};
-    try {
-      usuario = usuarioRaw ? JSON.parse(usuarioRaw) : {};
-    } catch {
-      usuario = {};
-    }
-
-    if (!usuario.idUsuario) {
+    if (!usuario?.idUsuario) {
       setError('No se encontró el ID del vendedor en la sesión. Vuelve a iniciar sesión.');
       return;
     }

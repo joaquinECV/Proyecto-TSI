@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import { Outlet, Link, useNavigate, Navigate, useLocation } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import { SPRING_LAYOUT } from "../lib/utils";
-import { RolUsuario, UsuarioSesion } from "../types/auth";
+import { useAuth } from "../context/AuthContext";
+import { RolUsuario } from "../types/auth";
 import {
   Store,
   PackageSearch,
@@ -125,16 +126,8 @@ export default function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const usuarioGuardado = localStorage.getItem("usuario");
-  let usuario: Partial<UsuarioSesion> = { nombreCompleto: "Usuario" };
-  if (usuarioGuardado) {
-    try {
-      usuario = JSON.parse(usuarioGuardado);
-    } catch {
-      localStorage.removeItem("token");
-      localStorage.removeItem("usuario");
-    }
-  }
+  const { usuario: usuarioSesion, isAuthenticated, cerrarSesion: cerrarSesionContext } = useAuth();
+  const usuario = usuarioSesion ?? { nombreCompleto: "Usuario" };
   const menuFiltrado = useMemo(() => {
     const rolActual = usuario.rol;
     if (!rolActual) return [];
@@ -147,12 +140,11 @@ export default function Layout() {
   }, [usuario.rol]);
 
   function cerrarSesion() {
-    localStorage.removeItem("token");
-    localStorage.removeItem("usuario");
+    cerrarSesionContext();
     navigate("/login");
   }
 
-  if (!localStorage.getItem("token")) {
+  if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
 
