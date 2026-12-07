@@ -91,7 +91,7 @@ function Login() {
             type="text"
             placeholder="12345678-9"
             required
-            className="border border-gray-300 rounded-lg w-full p-3 mt-1 outline-blue-700"
+            className="font-mono border border-gray-300 rounded-lg w-full p-3 mt-1 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-primary)]"
             value={rut}
             onChange={(e) => setRut(formatearRut(e.target.value))}
           />
@@ -119,7 +119,7 @@ function Login() {
         <button
           type="submit"
           disabled={cargando}
-          className="bg-blue-700 hover:bg-blue-800 disabled:opacity-60 w-full p-3 transition-all text-white font-semibold rounded-lg mt-8 cursor-pointer"
+          className="bg-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary-hover)] disabled:opacity-60 w-full p-3 transition-all text-white font-semibold rounded-lg mt-8 cursor-pointer"
         >
           {cargando ? 'Ingresando...' : 'Ingresar'}
         </button>

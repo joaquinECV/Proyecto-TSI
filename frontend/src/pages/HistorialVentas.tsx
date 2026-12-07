@@ -13,6 +13,7 @@ export default function HistorialVentas() {
   const [error, setError] = useState<string | null>(null);
   const [busqueda, setBusqueda] = useState<string>('');
   const [estadoFiltro, setEstadoFiltro] = useState<string>('');
+  const [tipoProductoFiltro, setTipoProductoFiltro] = useState<string>('');
 
   const [ventaDetalle, setVentaDetalle] = useState<VentaResponse | null>(null);
   const [qrModal, setQrModal] = useState<QrResponse | null>(null);
@@ -73,6 +74,10 @@ export default function HistorialVentas() {
     return ventas.filter((v) => {
       const coincideEstado = estadoFiltro ? v.estadoVenta === estadoFiltro : true;
       if (!coincideEstado) return false;
+
+      if (tipoProductoFiltro === 'FISICOS' && (v.detalles ?? []).length === 0) return false;
+      if (tipoProductoFiltro === 'TINTOMETRIA' && (v.pedidosEspeciales ?? []).length === 0) return false;
+
       if (!q) return true;
 
       const matchCabecera =
@@ -88,7 +93,7 @@ export default function HistorialVentas() {
 
       return matchCabecera || matchDetalle;
     });
-  }, [ventas, busqueda, estadoFiltro]);
+  }, [ventas, busqueda, estadoFiltro, tipoProductoFiltro]);
 
   const renderBadgeEstadoVenta = (estado: string) => {
     switch (estado) {
@@ -161,6 +166,16 @@ export default function HistorialVentas() {
               <option value="P">Pendiente</option>
               <option value="E">Entregada</option>
               <option value="C">Cancelada</option>
+            </select>
+
+            <select
+              className="w-full sm:w-56 rounded-full border border-slate-300 bg-white py-2 px-4 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              value={tipoProductoFiltro}
+              onChange={(e) => setTipoProductoFiltro(e.target.value)}
+            >
+              <option value="">Todos los tipos</option>
+              <option value="FISICOS">Con productos físicos</option>
+              <option value="TINTOMETRIA">Con tintometría</option>
             </select>
           </div>
         </section>

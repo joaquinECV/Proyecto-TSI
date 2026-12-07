@@ -1,5 +1,40 @@
 @import "tailwindcss";
 
+:root {
+  /* Paleta institucional extraída de gammacolor.png */
+  --color-brand-primary: #2050a0;
+  --color-brand-primary-hover: #183d7a;
+  --color-brand-secondary: #e01020;
+  --color-brand-secondary-hover: #b80d1a;
+  --color-brand-accent: #202020;
+
+  /* Superficies neutras */
+  --surface-page: #f8fafc;
+  --surface-card: #ffffff;
+  --surface-muted: #f1f5f9;
+  --border-subtle: #e2e8f0;
+
+  /* Estados semánticos */
+  --status-success: #15803d;
+  --status-warning: #b45309;
+  --status-danger: #e01020;
+  --status-info: #2050a0;
+}
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--surface-page);
+    color: var(--color-brand-accent);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
 @media print {
   html,
   body,

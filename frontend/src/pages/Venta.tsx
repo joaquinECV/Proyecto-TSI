@@ -115,13 +115,22 @@ export default function Venta() {
     });
   }, [productos, busqueda, categoriaFiltro]);
 
+  const [busquedaPantoneDebounced, setBusquedaPantoneDebounced] = useState<string>('');
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setBusquedaPantoneDebounced(busquedaPantone);
+    }, 180);
+    return () => clearTimeout(timer);
+  }, [busquedaPantone]);
+
   const pantonesFiltrados = useMemo(() => {
-    const q = busquedaPantone.trim().toLowerCase();
+    const q = busquedaPantoneDebounced.trim().toLowerCase();
     if (!q) return pantones;
     return pantones.filter(
       (p) => p.nombre.toLowerCase().includes(q) || p.hex.toLowerCase().includes(q)
     );
-  }, [pantones, busquedaPantone]);
+  }, [pantones, busquedaPantoneDebounced]);
 
   const pantoneSeleccionado = useMemo(
     () => pantones.find((p) => String(p.idPantone) === formEspecial.idPantone) || null,
