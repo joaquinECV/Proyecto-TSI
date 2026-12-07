@@ -2,25 +2,54 @@ package com.gammacolor.backend.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.io.Serializable;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "producto")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
-public class Producto {
+@Table(name = "productos")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Producto implements Serializable {
 
     @Id
-    @Column(name = "cod_producto", length = 30)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_producto")
+    private Integer idProducto;
+
+    @Column(name = "cod_producto", nullable = false, unique = true, length = 30)
     private String codProducto;
 
-    @Column(length = 150, nullable = false)
+    @Column(name = "correlativo_grupo", nullable = false)
+    private Integer correlativoGrupo;
+
+    @Column(nullable = false, length = 150)
     private String descripcion;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_categoria")
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "id_categoria", nullable = false)
     private Categoria categoria;
 
-    @Column(precision = 10, scale = 2, nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "id_tipo_producto")
+    private TipoProducto tipoProducto;
+
+    @ManyToOne
+    @JoinColumn(name = "id_tipo_pintura")
+    private TipoPintura tipoPintura;
+
+    @ManyToOne
+    @JoinColumn(name = "id_formato")
+    private Formato formato;
+
+    @ManyToOne
+    @JoinColumn(name = "id_pantone")
+    private Pantone pantone;
+
+    @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal precio;
 
     @Column(name = "stock_actual", nullable = false)

@@ -15,7 +15,4 @@ public class TipoPintura {
 
     @Column(length = 50, nullable = false)
     private String nombre;
-
-    @Column(length = 100)
-    private String descripcion;
 }

@@ -1,28 +1,51 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import Layout from "./components/Layout";
+import ProtectedRoute from "./components/ProteccionRutas";
 import Login from "./pages/Login";
 import Menu from "./pages/Menu";
-import Layout from "./components/Layout";
 import Productos from "./pages/Productos";
 import Usuarios from "./pages/Usuarios";
-import { Despacho } from "./pages/Despacho";
-import { Merma } from "./pages/Merma";
-import { Venta } from "./pages/Venta";
+import Venta from "./pages/Venta";
+import Despacho from "./pages/Despacho";
+import Merma from "./pages/Merma";
+import Pedidos from "./pages/Pedidos";
+import HistorialVentas from "./pages/HistorialVentas";
+import Movimientos from "./pages/Movimientos";
 
-function App() {
+export function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to="/login" />} />
         <Route path="/login" element={<Login />} />
 
-        <Route element={<Layout />}>
-          <Route path="/menu" element={<Menu />} />
-          <Route path="/productos" element={<Productos />} />
-          <Route path="/usuarios" element = {<Usuarios />} />
-          <Route path="/bodega/despacho" element = {<Despacho />} />
-          <Route path="/bodega/mermas" element = {<Merma />} />
-          <Route path="/ventas" element = {<Venta />} />
+        <Route element={<ProtectedRoute />}>
+          <Route element={<Layout />}>
+            <Route path="/" element={<Navigate to="/menu" replace />} />
+            <Route path="/menu" element={<Menu />} />
+            <Route path="/productos" element={<Productos />} />
+            <Route path="/ventas/pedidos" element={<Pedidos />} />
+
+            <Route element={<ProtectedRoute rolesPermitidos={["ROLE_GERENTE", "ROLE_VENDEDOR"]} />}>
+              <Route path="/ventas" element={<Venta />} />
+            </Route>
+
+            <Route element={<ProtectedRoute rolesPermitidos={["ROLE_GERENTE", "ROLE_JEFE_BODEGA", "ROLE_VENDEDOR"]} />}>
+              <Route path="/ventas/historial" element={<HistorialVentas />} />
+            </Route>
+
+            <Route element={<ProtectedRoute rolesPermitidos={["ROLE_GERENTE", "ROLE_JEFE_BODEGA", "ROLE_OPERARIO_BODEGA"]} />}>
+              <Route path="/bodega/despacho" element={<Despacho />} />
+              <Route path="/bodega/mermas" element={<Merma />} />
+              <Route path="/productos/movimientos" element={<Movimientos />} />
+            </Route>
+
+            <Route element={<ProtectedRoute rolesPermitidos={["ROLE_GERENTE"]} />}>
+              <Route path="/usuarios" element={<Usuarios />} />
+            </Route>
+          </Route>
         </Route>
+
+        <Route path="*" element={<Navigate to="/menu" replace />} />
       </Routes>
     </BrowserRouter>
   );

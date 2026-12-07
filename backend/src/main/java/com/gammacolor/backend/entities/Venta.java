@@ -24,7 +24,7 @@ public class Venta {
     @Column(name = "fecha_hora", nullable = false)
     private LocalDateTime fechaHora;
 
-    @Column(name = "total_venta", precision = 10, scale = 2, nullable = false)
+    @Column(name = "total_venta", precision = 14, scale = 2, nullable = false)
     private BigDecimal totalVenta;
 
     @Column(name = "hash_qr", length = 64, unique = true)
@@ -34,5 +34,6 @@ public class Venta {
     private char estadoVenta;
 
     @OneToMany(mappedBy = "venta", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     private List<DetalleVenta> detalles = new ArrayList<>();
 }

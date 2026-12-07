@@ -1,6 +1,5 @@
 package com.gammacolor.backend.services;
 
-
 import com.gammacolor.backend.dto.request.LoginRequest;
 import com.gammacolor.backend.dto.response.AuthResponse;
 import com.gammacolor.backend.dto.response.UsuarioResponse;
@@ -8,6 +7,7 @@ import com.gammacolor.backend.entities.Usuario;
 import com.gammacolor.backend.repositories.UsuarioRepository;
 import com.gammacolor.backend.security.CustomUserDetails;
 import com.gammacolor.backend.security.JwtService;
+import com.gammacolor.backend.validations.RutValidador;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -23,18 +23,21 @@ public class AuthService {
     private final JwtService jwtService;
 
     @Transactional(readOnly = true)
-    public AuthResponse autenticarUsuario(LoginRequest request){
+    public AuthResponse autenticarUsuario(LoginRequest request) {
+        String rutNormalizado = RutValidador.normalizar(request.rut());
+
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
-                        request.rut(),
+                        rutNormalizado,
                         request.password()
                 )
         );
 
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
         String token = jwtService.generateToken(userDetails);
-        Usuario usuario = usuarioRepository.findByRut(request.rut())
+        Usuario usuario = usuarioRepository.findByRut(rutNormalizado)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
         UsuarioResponse usuarioResponse = new UsuarioResponse(
                 userDetails.getIdUsuario(),
                 usuario.getRut(),

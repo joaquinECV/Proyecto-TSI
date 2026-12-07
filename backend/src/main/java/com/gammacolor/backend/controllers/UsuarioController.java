@@ -1,9 +1,9 @@
 package com.gammacolor.backend.controllers;
 
-
 import com.gammacolor.backend.dto.request.CrearUsuarioRequest;
-import com.gammacolor.backend.services.UsuarioService;
+import com.gammacolor.backend.dto.request.EditarUsuarioRequest;
 import com.gammacolor.backend.dto.response.UsuarioResponse;
+import com.gammacolor.backend.services.UsuarioService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,43 +19,32 @@ public class UsuarioController {
     private final UsuarioService usuarioService;
 
     @GetMapping
-    public ResponseEntity<List<UsuarioResponse>> obtenerListaUsuarios(){
+    public ResponseEntity<List<UsuarioResponse>> obtenerListaUsuarios() {
         return ResponseEntity.ok(usuarioService.listarUsuarios());
     }
+
     @PostMapping
     public ResponseEntity<UsuarioResponse> registrarUsuario(@Valid @RequestBody CrearUsuarioRequest request) {
-        UsuarioResponse response = usuarioService.registrarUsuario(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.registrarUsuario(request));
     }
+
     @PutMapping("/{idUsuario}")
     public ResponseEntity<UsuarioResponse> actualizarUsuario(
             @PathVariable Integer idUsuario,
-            @Valid @RequestBody com.gammacolor.backend.dto.request.EditarUsuarioRequest request) {
-
-        try {
-            UsuarioResponse response = usuarioService.actualizarUsuario(idUsuario, request);
-            return ResponseEntity.ok(response);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-        }
+            @Valid @RequestBody EditarUsuarioRequest request
+    ) {
+        return ResponseEntity.ok(usuarioService.actualizarUsuario(idUsuario, request));
     }
 
     @PutMapping("/estado/{idUsuario}")
     public ResponseEntity<Void> deshabilitarUsuario(@PathVariable Integer idUsuario) {
-        try {
-            usuarioService.deshabilitarUsuario(idUsuario);
-            return ResponseEntity.noContent().build();
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-        }
+        usuarioService.deshabilitarUsuario(idUsuario);
+        return ResponseEntity.noContent().build();
     }
+
     @DeleteMapping("/{idUsuario}")
     public ResponseEntity<Void> eliminarUsuario(@PathVariable Integer idUsuario) {
-        try {
-            usuarioService.eliminarUsuario(idUsuario);
-            return ResponseEntity.noContent().build();
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-        }
+        usuarioService.eliminarUsuario(idUsuario);
+        return ResponseEntity.noContent().build();
     }
 }

@@ -15,7 +15,7 @@ public class Movimiento {
     private Integer idMovimiento;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "cod_producto", nullable = false)
+    @JoinColumn(name = "cod_producto", referencedColumnName = "cod_producto", nullable = false)
     private Producto producto;
 
     @ManyToOne(fetch = FetchType.LAZY)

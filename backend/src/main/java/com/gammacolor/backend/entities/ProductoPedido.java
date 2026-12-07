@@ -3,9 +3,15 @@ package com.gammacolor.backend.entities;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
+
 @Entity
-@Table(name = "producto_pedido")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+@Table(name = "productos_pedido")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class ProductoPedido {
 
     @Id
@@ -13,20 +19,39 @@ public class ProductoPedido {
     @Column(name = "id_pedido")
     private Integer idPedido;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(optional = false)
     @JoinColumn(name = "id_venta", nullable = false)
     private Venta venta;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
+    @JoinColumn(name = "id_categoria")
+    private Categoria categoria;
+
+    @ManyToOne
+    @JoinColumn(name = "id_tipo_producto")
+    private TipoProducto tipoProducto;
+
+    @ManyToOne(optional = false)
     @JoinColumn(name = "id_tipo_pintura", nullable = false)
     private TipoPintura tipoPintura;
 
-    @Column(name = "descripcion_color", length = 100, nullable = false)
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "id_formato", nullable = false)
+    private Formato formato;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "id_pantone", nullable = false)
+    private Pantone pantone;
+
+    @Column(name = "descripcion_color", length = 150)
     private String descripcionColor;
 
     @Column(nullable = false)
     private Short cantidad;
 
-    @Column(name = "estado_pedido", length = 1, nullable = false)
+    @Column(name = "precio_unitario", precision = 12, scale = 2)
+    private BigDecimal precioUnitario;
+
+    @Column(name = "estado_pedido", nullable = false, length = 1)
     private Character estadoPedido;
 }

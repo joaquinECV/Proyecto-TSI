@@ -12,4 +12,5 @@ public interface DetalleVentaRepository extends JpaRepository<DetalleVenta, Inte
 
     List<DetalleVenta> findByVentaIdVenta(Integer idVenta);
     Optional<DetalleVenta> findByVentaIdVentaAndProductoCodProducto(Integer idVenta, String codProducto);
+    boolean existsByProductoIdProducto(Integer idProducto);
 }

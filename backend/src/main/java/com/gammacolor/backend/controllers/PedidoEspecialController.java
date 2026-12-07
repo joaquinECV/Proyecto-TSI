@@ -1,14 +1,12 @@
 package com.gammacolor.backend.controllers;
 
-
-import com.gammacolor.backend.services.PedidoEspecialService;
+import com.gammacolor.backend.dto.request.ActualizarEstadoPedidoRequest;
 import com.gammacolor.backend.dto.response.PedidoEspecialResponse;
+import com.gammacolor.backend.services.PedidoEspecialService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -16,16 +14,31 @@ import java.util.List;
 @RequestMapping("/api/pedidos-especiales")
 @RequiredArgsConstructor
 public class PedidoEspecialController {
+
     private final PedidoEspecialService pedidoEspecialService;
 
+    @GetMapping
+    public ResponseEntity<List<PedidoEspecialResponse>> listarTodosPedidos(
+            @RequestParam(required = false) String estado
+    ) {
+        return ResponseEntity.ok(pedidoEspecialService.listarPedidos(estado));
+    }
+
     @GetMapping("/pendiente")
-    public ResponseEntity<List<PedidoEspecialResponse>> listarPedidosPendientes(){
+    public ResponseEntity<List<PedidoEspecialResponse>> listarPedidosPendientes() {
         return ResponseEntity.ok(pedidoEspecialService.obtenerPedidosPendientes());
     }
 
-    @GetMapping("/{idPedido}/listo")
-    public ResponseEntity<String> pedidoListo(@PathVariable Integer idPedido){
-        pedidoEspecialService.pedidoListo(idPedido);
-        return ResponseEntity.ok("Pedido actualizado: 'Listo para retiro'.");
+    @PatchMapping("/{idPedido}/estado")
+    public ResponseEntity<PedidoEspecialResponse> actualizarEstadoPedido(
+            @PathVariable Integer idPedido,
+            @Valid @RequestBody ActualizarEstadoPedidoRequest request
+    ) {
+        return ResponseEntity.ok(pedidoEspecialService.actualizarEstado(idPedido, request.estado()));
+    }
+
+    @PatchMapping("/{idPedido}/listo")
+    public ResponseEntity<PedidoEspecialResponse> pedidoListo(@PathVariable Integer idPedido) {
+        return ResponseEntity.ok(pedidoEspecialService.pedidoListo(idPedido));
     }
 }

@@ -5,6 +5,13 @@ import jakarta.validation.ConstraintValidatorContext;
 
 public class RutValidador implements ConstraintValidator<ValidarRut, String> {
 
+    public static String normalizar(String rut) {
+        if (rut == null) return null;
+        String valorLimpio = rut.replaceAll("[^0-9kK]", "").toUpperCase();
+        if (valorLimpio.length() < 2) return rut.trim().toUpperCase();
+        return valorLimpio.substring(0, valorLimpio.length() - 1) + "-" + valorLimpio.charAt(valorLimpio.length() - 1);
+    }
+
     @Override
     public boolean isValid(String rut, ConstraintValidatorContext context) {
         if (rut == null || rut.trim().isEmpty()) {

@@ -9,4 +9,5 @@ import java.util.Optional;
 @Repository
 public interface TipoMovimientoRepository extends JpaRepository<TipoMovimiento, Integer> {
     Optional<TipoMovimiento> findByNombre(String nombre);
+    Optional<TipoMovimiento> findByNombreIgnoreCase(String nombre);
 }
